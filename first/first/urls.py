@@ -20,5 +20,8 @@ from hello import views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', views.index)
+    path('first/', views.one),
+    path('second/', views.two),
+    path('third/', views.three),
+    path('fourth/', views.four)
 ]

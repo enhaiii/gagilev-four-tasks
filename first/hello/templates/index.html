@@ -5,6 +5,90 @@
 		<meta charset="utf-8">
 	</head>
 	<body>
+		<!-- 1 задание  -->
+		<!--<table border="1">
+				<caption> Книги в наличии </caption>
+				<thead> 
+					<tr>
+						<th>Название</th>
+						<th>Автор</th>
+						<th>Год издания</th>
+						<th>Цена</th>
+					</tr>
+				</thead>
+				<tbody>
+					{% for book in books %}
+					<tr>
+						<td>{{book.title}}</td>
+						<td>{{book.author}}</td>
+						<td>{{book.publication_year}}</td>
+						<td>{{book.price}}</td>
+					</tr>
+					{% empty %}
+						<h2> Нет доступных книг </h2>
+					{% endfor %}
+				</tbody>
+			</table> -->
+		
+		<!-- 2 задание -->
+		<!-- <h2> Книги автора: {{authors}} </h2>
+		<ol>
+			{% for author_book in author_books%}
+				<li>{{author_book.title}} {{author_book.publication_year}} {{author_book.price}}</li>
+			{% empty %}
+			  <h2> У этого автора пока нет книг в каталоге </h2>
+			{% endfor %}
+		</ol> -->
+
+		<!-- 3 задание -->
+		<!-- <h1> Общая статистика: </h1>
+		<p>Всего книг: {{books_amount}}</p>
+		<p>Средняя цена: {{books_avg}}</p>
+		<p>Годы издания: от {{books_min}} до {{books_max}}</p>
+		<table border="1">
+			<caption>Авторы с несколькими книгами</caption>
+			<thead>
+				<tr>
+					<th>Имя автора</th>
+					<th>Количество книг</th>
+				</tr>
+			</thead>
+			<tbody>
+				{% for author in list_authors %}
+					<tr>
+						<td>{{author.name}}</td>
+						<td>{{author.ann}}</td>
+					</tr>
+				{% empty %}
+					<p>Таких авторов нет</p>
+				{% endfor %}
+			</tbody>
+		</table> -->
+		
+		<!-- 4 Задание -->
+		<!-- <table border="1">
+			<caption>Дорогие старые книги</caption>
+			<thead>
+				<tr>
+					<th>Название</th>
+					<th>Автор</th>
+					<th>Год</th>
+					<th>Цена</th>
+				</tr>
+			</thead>
+			<tbody>
+				{% for book in antiques%}
+					<tr>
+						<td>{{book.title}}</td>
+						<td>{{book.author}}</td>
+						<td>{{book.publication_year}}</td>
+						<td>{{book.price}}</td>
+					</tr>
+				{% empty %}
+					<p>Не найдено дорогих старых книг</p>
+				{% endfor %}
+			</tbody>
+		</table> -->
 
 	</body>
 </html>

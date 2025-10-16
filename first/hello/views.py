@@ -1,10 +1,16 @@
 from django.shortcuts import render
 from .models import *
+from django.db.models import Count, Avg, Min, Max
 # Create your views here.
 
-def index(request):
-    pass
 # Задание 1.
+
+def one(request):
+    books = Book.objects.filter(is_available = True).order_by('title')
+    context = {
+        'books' : books
+    }
+    return render(request, 'first.html', context)
 
 # Создайте функцию, которая должна: 
 
@@ -22,6 +28,16 @@ def index(request):
 
 
 # Задание 2
+
+def two(request):
+    author_id = 1
+    authors = Author.objects.get(id = author_id)
+    author_books = Book.objects.filter(author=author_id).order_by('-publication_year')
+    context = {
+        'authors': authors,
+        'author_books': author_books
+    }
+    return render(request, 'second.html', context)
 
 # Создайте функцию, которая должна: 
 
@@ -41,6 +57,23 @@ def index(request):
 
 
 # Задание 3
+
+def three(request):
+    books_amount = Book.objects.aggregate(amount = Count('id'))
+    books_avg = Book.objects.aggregate(avgg = Avg('price'))
+    books_max = Book.objects.aggregate(max_date=Max('publication_year'))
+    books_min = Book.objects.aggregate(min_date=Min('publication_year'))
+    list_authors = Author.objects.annotate(ann=Count('book')).filter(ann__gt=1)
+
+    context = {
+        'books_amount': books_amount['amount'],
+        'books_avg': books_avg['avgg'],
+        'books_max': books_max['max_date'],
+        'books_min': books_min['min_date'],
+        'list_authors': list_authors
+
+    }
+    return render(request, 'third.html', context)
 
 # Создайте функцию, которая должна с помощью агрегатных функций и аннотаций получить: 
 
@@ -71,6 +104,13 @@ def index(request):
 
 
 # Задание 4
+
+def four(request):
+    antiques = Book.objects.filter(price__gt=1000).filter(publication_year__lt=1980).order_by('-price')
+    context= {
+        'antiques': antiques
+    }
+    return render(request, 'fourth.html', context)
 
 # Создайте функцию, которая должна: 
 

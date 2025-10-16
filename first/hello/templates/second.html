@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!-- 2 задание -->
+		<h2> Книги автора: {{authors}} </h2>
+		<ol>
+			{% for author_book in author_books%}
+				<li>{{author_book.title}} {{author_book.publication_year}} {{author_book.price}}</li>
+			{% empty %}
+			  <h2> У этого автора пока нет книг в каталоге </h2>
+			{% endfor %}
+		</ol>
+</body>
+</html>
